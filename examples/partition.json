@@ -1,0 +1,69 @@
+{
+  "commands": [
+    {
+      "command": "parameters.change",
+      "params": {
+        "name": "partition",
+        "expression": "4000 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          6000,
+          100
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": 2700,
+        "body_name": "Wall"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          "partition",
+          100,
+          0
+        ],
+        "length": 100,
+        "width": 3500,
+        "height": 2700,
+        "body_name": "Divider"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          4800,
+          500,
+          0
+        ],
+        "length": 900,
+        "width": 600,
+        "height": 800,
+        "body_name": "Desk"
+      }
+    }
+  ]
+}

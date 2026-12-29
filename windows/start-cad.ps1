@@ -1,3 +1,4 @@
 param([string]$Desktop = "solidcraft.exe")
 $ErrorActionPreference = 'Stop'
-& $Desktop --control 7878
+$app = Get-Command -Name $Desktop -CommandType Application
+& $app.Source --control 7878
