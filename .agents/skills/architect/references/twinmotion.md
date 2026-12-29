@@ -29,7 +29,7 @@ Check for an actual geometry import or reimport tool. On first import choose Kee
 
 ## Render and review
 
-Use the requested subset of variants and cameras. Apply common settings first, then each variant independently. Reset changed settings between variants. Capture each result before changing shared state. Keep the viewport in Lumen or Standard for previews. Inspect the image for missing geometry, texture seams, lighting, exposure and framing. Adjust and preview again if needed.
+Use the requested subset of variants and cameras. Apply common settings first, then each variant independently. Reset changed settings between variants. Capture each result before changing shared state. Keep the viewport in Lumen or Standard for previews. Inspect the image for missing geometry, texture seams, lighting, exposure and framing. For design changes, count adjustments and previews within the shared [critique loop](design-critique.md). Use the retained version for final media. Do not restart the loop for rendering.
 
 For final images configure the requested resolution, format and renderer on the media. Check Path tracer support before selecting it. Disclose any fallback. For requested videos also confirm the camera path, duration and frame rate. Export through the available Twinmotion media tools to a fresh project subdirectory such as renders/run-001/day/desk-view.png. Never overwrite an earlier run.
 

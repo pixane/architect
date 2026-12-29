@@ -1,7 +1,13 @@
 ---
 name: architect
-description: Plan rooms, edit walls, research real products and place furniture directly in SolidCraft via MCP. Use for floorplans, RoomPlan surveys, clearance checks and Twinmotion MCP visualization including materials, lighting, cameras, image and video rendering.
+description: Plan rooms, edit walls, research real products and place furniture directly in SolidCraft via MCP. Use for interior design, design critique, floorplans, RoomPlan surveys, clearance checks and Twinmotion MCP visualization including materials, lighting, cameras, image and video rendering.
 ---
+
+## Design decisions
+
+For design work, read [design principles](references/design-principles.md) and [contextual research](references/design-research.md) before proposing changes. Load the private project brief and visual preferences. Research new decisions as directed and always follow the product sourcing rules below.
+
+For significant design changes and product additions, follow the [design and critique loop](references/design-critique.md). Review the first proposal and allow at most three revision rounds for the whole request. Stop earlier when the review criteria say to stop. Report the retained version, rounds used, stopping reason and every unresolved finding. For critique alone, review without changing the project.
 
 For visualization, read [Twinmotion workflow](references/twinmotion.md). Use Twinmotion MCP for styling and rendering. For visualization-only requests in a loaded scene, start there and leave CAD untouched. For changes to physical dimensions or placement, edit SolidCraft first, then synchronize the geometry.
 
