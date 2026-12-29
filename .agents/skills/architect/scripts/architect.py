@@ -5,7 +5,6 @@ import math
 import csv
 import tempfile
 from pathlib import Path
-from decimal import Decimal
 from glb import encode
 
 
@@ -97,31 +96,22 @@ def publish(p,out):
     rooms,boxes,counts=build(p)
     blob=encode(boxes)
     rows=[]
-    total=Decimal(0)
-    missing=[]
     for sku,q in counts.items():
         product=p['catalog'][sku]
-        price=product.get('pln')
-        if price is None:
-            missing.append(sku)
-        else:
-            amount=Decimal(str(price))
-            require(amount.is_finite() and amount>=0,'invalid price')
-            total+=q*amount
-        rows.append([sku,product['name'],q,price,product['source']])
+        rows.append([sku,product['name'],q,product['source']])
     out.mkdir(parents=True,exist_ok=True)
     manifest=[dict(id=name,center_mm=c,size_mm=s,rotation_z_deg=math.degrees(r))
               for name,c,s,_,r in boxes]
     (out/'bodies.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     with (out/'shopping.csv').open('w',newline='',encoding='utf-8-sig') as f:
         writer=csv.writer(f)
-        writer.writerow(['sku','name','quantity','unit_pln','source'])
+        writer.writerow(['sku','name','quantity','source'])
         for row in rows:
             writer.writerow(["'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v for v in row])
     with tempfile.NamedTemporaryFile(dir=out,delete=False) as f:
         f.write(blob)
     Path(f.name).replace(out/'scene.glb')
-    return dict(clear_mm={k:v[2:] for k,v in rooms.items()},known_pln=str(total),unpriced=missing)
+    return dict(clear_mm={k:v[2:] for k,v in rooms.items()})
 
 
 def scan(p):
