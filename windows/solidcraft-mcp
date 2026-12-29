@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eu
+# Keep stdout exclusively for MCP. Use the Windows CLI even in WSL.
+cli=${SOLIDCRAFT_CLI:-solidcraft-cli.exe}
+if ! command -v "$cli" >/dev/null; then
+  echo 'Set SOLIDCRAFT_CLI to the WSL path of the Windows solidcraft-cli.exe' >&2
+  exit 1
+fi
+cd /mnt/c
+exec "$cli" mcp --connect 127.0.0.1:7878

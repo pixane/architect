@@ -1,0 +1,8 @@
+{
+  "x": [0,4100,8200], "y": [0,3600],
+  "thickness":100, "height":2700,
+  "rooms":[["living","study"]],
+  "doors":[{"id":"hall","axis":"x","line":1,"offset":1200,"width":900,"height":2100}],
+  "catalog":{"demo":{"name":"Sample sofa","size":[2000,900,850],"pln":4299,"source":"fictional"}},
+  "items":[{"id":"sofa","sku":"demo","room":"living","at":[200,100],"rotation":0}]
+}
