@@ -1,0 +1,27 @@
+{
+  "style": "Warm minimalist",
+  "source": "scene.glb",
+  "materials": [
+    {"body": "Wall", "finish": "matte warm white", "color_srgb": "#F2EEE5"},
+    {"body": "Divider", "finish": "matte warm white", "color_srgb": "#F2EEE5"},
+    {"body": "Desk", "finish": "natural oak", "grain": "along the long edge"}
+  ],
+  "lights": [
+    {"name": "Desk light", "type": "spot", "target": "Desk", "temperature_k": 2700, "position": "above desk, aimed at work surface"}
+  ],
+  "cameras": [
+    {"name": "desk-view", "target": "Desk", "eye_height_m": 1.55, "horizontal_fov_deg": 65}
+  ],
+  "variants": [
+    {"name": "day", "local_time": "10:30", "weather": "clear", "lights_on": false},
+    {"name": "evening", "local_time": "20:30", "weather": "clear", "lights_on": true}
+  ],
+  "render": {
+    "preview": "Lumen",
+    "final": "Path tracer",
+    "width": 1920,
+    "height": 1080,
+    "format": "png",
+    "directory": "renders"
+  }
+}

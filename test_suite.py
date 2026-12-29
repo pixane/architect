@@ -102,6 +102,12 @@ class NativeDesign(unittest.TestCase):
         size = struct.unpack('<I', blob[12:16])[0]
         nodes = json.loads(blob[20:20+size])['nodes']
         self.assertTrue({'Wall', 'Divider', 'Desk'} <= {n.get('name') for n in nodes})
+        brief = json.loads((ROOT / 'examples/design-brief.json').read_text())
+        self.assertEqual(brief['source'], glb.name)
+        names = {node.get('name') for node in nodes}
+        self.assertEqual({m['body'] for m in brief['materials']}, {'Wall', 'Divider', 'Desk'})
+        for entry in brief['lights'] + brief['cameras']:
+            self.assertIn(entry['target'], names)
         self.call('set_parameter', name='partition', expression='4750 mm')
         report = self.call('execute', command='inspect.interference', params={})
         self.assertEqual(report['count'], 1)
@@ -118,3 +124,20 @@ class NativeDesign(unittest.TestCase):
             corner=[2200, 1500, 0], length=100, width=100, height=100, body_name='Probe'))
         result = self.call('execute', command='inspect.clearance', params=dict(clearance=500))
         self.assertAlmostEqual(result['near'][0]['distance_mm'], 150)
+
+
+@unittest.skipUnless(shutil.which('codex') and shutil.which('bash'), 'Requires Codex and Bash')
+class TwinmotionSetup(unittest.TestCase):
+    def test_registration(self):
+        with tempfile.TemporaryDirectory() as home:
+            env = dict(os.environ, CODEX_HOME=home)
+            script = ROOT / 'windows/connect-twinmotion'
+            def register(port):
+                return subprocess.run(['bash', script, port], env=env, capture_output=True,
+                                      text=True, timeout=30)
+            self.assertNotEqual(register('65536').returncode, 0)
+            self.assertEqual(register('8100').returncode, 0)
+            self.assertEqual(register('8123').returncode, 0)
+            result = subprocess.check_output(
+                ['codex', 'mcp', 'get', 'twinmotion', '--json'], env=env, text=True)
+            self.assertEqual(json.loads(result)['transport']['url'], 'http://127.0.0.1:8100/mcp')

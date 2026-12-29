@@ -3,3 +3,4 @@ architect text eol=lf
 windows/solidcraft-mcp text eol=lf
 *.glb binary
 *.csv text eol=crlf
+windows/connect-twinmotion text eol=lf
